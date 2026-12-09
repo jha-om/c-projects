@@ -142,7 +142,6 @@ int main(int argc, char **argv) {
   int n = snprintf(command, sizeof(command),
                    "lsof -nP -i%s%s | awk 'NR>1 {print $1}' | sort -u",
                    protocol_part, port_part);
-  printf("command: %s\n\n", command);
 
   if (n < 0 || (size_t)n >= sizeof(command)) {
     fprintf(stderr, "comamnd buffer too small.\n");
