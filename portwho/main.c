@@ -83,10 +83,12 @@ int main(int argc, char **argv) {
     }
   } else if (argc == 3) {
     // means both protocol and port is given
-    port = parse_port(argv[1]);
-    if (port == -1 && service != NULL) {
-      fprintf(stderr, "Invalid port: %s (must be 1-65535)\n", argv[1]);
-      return 1;
+    if (all_digits(argv[1])) {
+      port = parse_port(argv[1]);
+      if (port == -1 && service != NULL) {
+        fprintf(stderr, "Invalid port: %s (must be 1-65535)\n", argv[1]);
+        return 1;
+      }
     } else {
       service = argv[1];
       if (service == NULL) {
@@ -118,7 +120,6 @@ int main(int argc, char **argv) {
   int n = snprintf(command, sizeof(command),
                    "lsof -nP -i%s%s | awk 'NR>1 {print $1}' | sort -u",
                    protocol_part, port_part);
-  printf("command: %s\n\n", command);
 
   if (n < 0 || (size_t)n >= sizeof(command)) {
     fprintf(stderr, "comamnd buffer too small.\n");
